@@ -8,9 +8,11 @@ characters, and three registration client specs are longer: `newProcess`, `updat
 JSON, so New, Update and Lost Registration do not work on the registration clients.
 `restore_regclient_ui_specs.sql` writes the full specs back.
 
-The specs in the script are the ones dev and QA serve (checked against both on 2026-11-03),
-including the reviewed English, Sinhala and Tamil labels. Dev and QA are already correct.
-**Run this only when you build a new environment.**
+The specs in the script are the ones dev serves (checked 2026-12-01), including the reviewed
+English, Sinhala and Tamil labels. Lost UIN is active and asks only for consent, phone, email,
+biometrics and the exception document. QA has the same New and Update specs; its Lost UIN spec is
+updated separately (see the registration client team). **Run this only when you build a new
+environment.**
 
 ## When
 
@@ -48,6 +50,10 @@ Restart masterdata and syncdata, then sync the registration clients:
 ```
 kubectl -n kernel rollout restart deployment masterdata syncdata
 ```
+
+The Lost UIN tile shows on the clients only when `LOST` is not in
+`mosip.registration.home.hidden_tiles` (`registration-default.properties` in the environment's
+config repo branch). Active here and listed there, the tile stays hidden.
 
 ## If it fails
 
